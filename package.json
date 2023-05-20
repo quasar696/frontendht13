@@ -1,0 +1,17 @@
+{
+  "name": "frontendht13",
+  "version": "1.0.0",
+  "description": "git task",
+  "main": "index.js",
+  "scripts": {
+    "compile:sass": "node-sass sass/main.scss css/styles.css -w"
+  },
+  "author": "Aibar Abilchanov",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.4.0"
+  },
+  "devDependencies": {
+    "node-sass": "^8.0.0"
+  }
+}
