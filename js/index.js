@@ -7,8 +7,7 @@ const createUserMarkup = (user, container) => {
   const userCover = document.createElement("div");
   const userName = document.createElement("h2");
   const userEmail = document.createElement("p");
-  const userAddress = document.createElement("p");
-  const userSubscription = document.createElement("p");
+  const userText = document.createElement("p");
 
   userDiv.classList.add("user");
   userPhoto.classList.add("user-avatar");
@@ -16,8 +15,8 @@ const createUserMarkup = (user, container) => {
   userCover.classList.add("user-cover");
   userName.classList.add("user-name");
   userEmail.classList.add("user-email");
-  userAddress.classList.add("user-text");
-  userSubscription.classList.add("user-subscription");
+
+  userText.classList.add("user-text");
 
   userDiv.appendChild(userPhoto);
   userDiv.appendChild(userInfoDiv);
@@ -25,16 +24,16 @@ const createUserMarkup = (user, container) => {
   userCover.appendChild(userPhoto);
   userInfoDiv.appendChild(userName);
   userInfoDiv.appendChild(userEmail);
-  userInfoDiv.appendChild(userAddress);
-  userInfoDiv.appendChild(userSubscription);
+
+  userInfoDiv.appendChild(userText);
 
   userPhoto.src = user.avatar;
   userPhoto.alt = `${user.first_name} ${user.last_name}`;
 
   userName.textContent = `${user.first_name} ${user.last_name}`;
   userEmail.textContent = user.email;
-  userAddress.textContent = `${user.address.city}, ${user.address.state} ${user.address.zip_code}`;
-  userSubscription.textContent = `Subscription: ${user.subscription.plan}`;
+  userText.textContent =
+    "Lorem ipsum dolor sit, amet consectetur adipisicing elit. Necessitatibus fugit reiciendis beatae eligendi officia nulla porro repellendus, explicabo, laborum laudantium, rem quae. Aut totam laudantium ratione incidunt hic, provident perspiciatis. Quasi voluptatem doloribus laborum necessitatibus quisquam enim quam.";
 
   userDiv.appendChild(userInfoDiv);
 
@@ -43,10 +42,9 @@ const createUserMarkup = (user, container) => {
 
 const loadUsers = async () => {
   try {
-    const res = await fetch(url);
-    const users = await res.json();
-    const usersContainer = document.getElementById("users");
-    users.map((user) => {
+    const users = await axios.get(url);
+    const usersContainer = document.getElementById("user__list");
+    users.data.map((user) => {
       createUserMarkup(user, usersContainer);
     });
   } catch (e) {

@@ -68,12 +68,20 @@ body {
 }
 
 .container {
-  max-width: 1140px;
+  width: 1120px;
   padding: 0 15px;
   margin: 0 auto;
 }
 
 /* header__top */
+
+header {
+  margin-bottom: 60px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
 
 .header__top {
   background-color: #231f20;
@@ -222,7 +230,7 @@ select {
   }
 }
 
-.user-list {
+.header-user__list {
   display: flex;
   justify-content: space-between;
   margin-right: 15px;
@@ -272,26 +280,73 @@ select {
   padding-top: 10px;
 }
 
-#users {
+// user__list
+.users__main {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  justify-content: center;
+}
+
+.users__inner {
+  display: flex;
+  justify-content: space-between;
+}
+
+#user__list {
+  width: 740px;
+}
+
+.users__inner-aside {
+  width: 330px;
+}
+
+.cont {
+  padding: 15px;
+  font-size: 15px;
+}
+.post-header {
+  margin-top: 0px;
+  line-height: 10px;
+  font-weight: 700;
+}
+.cont p.description {
+  line-height: 40px;
+}
+
+.advertising {
+  background-color: white;
+  box-shadow: 0 0 23px grey;
+  margin-bottom: 40px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 130px;
+}
+
+.advertising img {
+  width: 100%;
 }
 
 .user {
-  width: 300px;
-  height: 400px;
+  background-color: white;
+  margin-bottom: 40px;
+  box-shadow: 0 0 23px grey;
+}
+
+.user-list__item {
+  padding-right: 10px;
+  padding-top: 10px;
+}
+
+.user {
+  height: 320px;
   box-shadow: $color-box-shadow;
   border-radius: 15px;
   overflow: hidden;
   background: $color-primary-white;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
   transition: box-shadow 0.2s ease-in;
   cursor: pointer;
-  margin-top: 20px;
 }
 
 .user:hover {
@@ -321,10 +376,11 @@ select {
 }
 
 .user .user-info {
-  text-align: center;
+  text-align: left;
   margin-top: 35px;
   margin-bottom: 25px;
-  width: 80%;
+  width: 95%;
+  margin-left: 25px;
 }
 
 .user .user-info .user-name {
