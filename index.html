@@ -13,6 +13,122 @@
 </head>
 
 <body>
+    <header class="header">
+        <div class="header__top">
+            <div class="container">
+                <div class="header__top-inner">
+                    <nav class="menu">
+                        <ul class="menu__list">
+                            <li class="menu__item menu__item--active">
+                                <a class="menu__link" href="#">Как стать автором</a>
+                            </li>
+                            <li class="menu__item">
+                                <a class="menu__link" href="#">Аналитики, вам сюда</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="menu__right">
+                        <ul class="menu__right-list">
+                            <li class="menu__right__item">
+                                <select name="language" id="language">
+                                    <option value="ru">Рус</option>
+                                    <option value="kz">Қаз</option>
+                                </select>
+                            </li>
+                            <li class="menu__right__item">
+                                <select name="region" id="region" style="max-width: 168px;">
+                                    <option value="alm" data-title="Алматы" data-alias="kzt" selected="selected">
+                                        Алматы
+                                    </option>
+                                    <option value="ast" data-title="Астана" data-alias="ast">
+                                        Астана
+                                    </option>
+                                    <option value="shm" data-title="Шымкент" data-alias="shm">
+                                        Шымкент
+                                    </option>
+                                    <option value="akt" data-title="Актау и Мангистауская область" data-alias="akt">
+                                        Актау и Мангистауская область
+                                    </option>
+                                </select>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header__bottom">
+            <div class="container">
+                <div class="header__bottom--menu">
+                    <div class="header__bottom--menu--left">
+                        <a id="logo" href="index.html"></a>
+                        <ul class="menu-categories">
+                            <li class="menu-categories__item">
+                                <a class="menu-categories__link" href="#">Все потоки</a>
+                            </li>
+                            <li class="menu-categories__item">
+                                <a class="menu-categories__link" href="#">Разработка</a>
+                            </li>
+                            <li class="menu-categories__item">
+                                <a class="menu-categories__link" href="#">Администрирование</a>
+                            </li>
+                            <li class="menu-categories__item">
+                                <a class="menu-categories__link" href="#">Дизайн</a>
+                            </li>
+                            <li class="menu-categories__item">
+                                <a class="menu-categories__link" href="#">Менеджмент</a>
+                            </li>
+                            <li class="menu-categories__item">
+                                <a class="menu-categories__link" href="#">Маркетинг</a>
+                            </li>
+                            <li class="menu-categories__item dropdown">
+                                <a class="menu-categories__link" href="#">Ещё...</a>
+                                <div class="header__bottom--dropdown">
+                                    <ul class="header__bottom--dropdown--list">
+                                        <li class="header__bottom--dropdown--item">
+                                            <a href="#" class="header__bottom--dropdown--link">
+                                                Блокчейн
+                                            </a>
+                                        </li>
+                                        <li class="header__bottom--dropdown--item">
+                                            <a href="#" class="header__bottom--dropdown--link">
+                                                Стартапы
+                                            </a>
+                                        </li>
+                                        <li class="header__bottom--dropdown--item">
+                                            <a href="#" class="header__bottom--dropdown--link">
+                                                Web3
+                                            </a>
+                                        </li>
+                                        <li class="header__bottom--dropdown--item">
+                                            <a href="#" class="header__bottom--dropdown--link">
+                                                ChatGPT
+                                            </a>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <div class="header__bottom--menu--right">
+                        <ul class="user-list">
+                            <li class="user-list__item">
+                                <a class="user-list__link search-icon" href="#"></a>
+                            </li>
+                            <li class="user-list__item">
+                                <a class="user-list__link signup-icon" href="#"></a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
     <div class="container">
         <div id="users"></div>
     </div>
