@@ -38,11 +38,18 @@ body {
   background: linear-gradient(90deg, #f8f5f5 0%, #e7e7ee 35%, #d6d8d8 100%); }
 
 .container {
-  max-width: 1140px;
+  width: 1120px;
   padding: 0 15px;
   margin: 0 auto; }
 
 /* header__top */
+header {
+  margin-bottom: 60px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1; }
+
 .header__top {
   background-color: #231f20; }
 
@@ -160,7 +167,7 @@ select {
     right: auto;
     left: 0; }
 
-.user-list {
+.header-user__list {
   display: flex;
   justify-content: space-between;
   margin-right: 15px;
@@ -202,25 +209,63 @@ select {
 .header__bottom--dropdown--item + .header__bottom--dropdown--item {
   padding-top: 10px; }
 
-#users {
+.users__main {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px; }
+  justify-content: center; }
+
+.users__inner {
+  display: flex;
+  justify-content: space-between; }
+
+#user__list {
+  width: 740px; }
+
+.users__inner-aside {
+  width: 330px; }
+
+.cont {
+  padding: 15px;
+  font-size: 15px; }
+
+.post-header {
+  margin-top: 0px;
+  line-height: 10px;
+  font-weight: 700; }
+
+.cont p.description {
+  line-height: 40px; }
+
+.advertising {
+  background-color: white;
+  box-shadow: 0 0 23px grey;
+  margin-bottom: 40px;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 130px; }
+
+.advertising img {
+  width: 100%; }
 
 .user {
-  width: 300px;
-  height: 400px;
+  background-color: white;
+  margin-bottom: 40px;
+  box-shadow: 0 0 23px grey; }
+
+.user-list__item {
+  padding-right: 10px;
+  padding-top: 10px; }
+
+.user {
+  height: 320px;
   box-shadow: -10px 5px 20px rgba(0, 0, 0, 0.3);
   border-radius: 15px;
   overflow: hidden;
   background: #fff;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
   transition: box-shadow 0.2s ease-in;
-  cursor: pointer;
-  margin-top: 20px; }
+  cursor: pointer; }
 
 .user:hover {
   box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.4); }
@@ -246,10 +291,11 @@ select {
   background-color: rgba(0, 0, 0, 0.2); }
 
 .user .user-info {
-  text-align: center;
+  text-align: left;
   margin-top: 35px;
   margin-bottom: 25px;
-  width: 80%; }
+  width: 95%;
+  margin-left: 25px; }
 
 .user .user-info .user-name {
   margin-bottom: 10px;
