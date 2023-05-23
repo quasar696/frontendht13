@@ -1,52 +1,98 @@
+$color-primary-white: #fff;
+$color-primary-dark: #191414;
+$color-bg: rgba(0, 0, 0, 0.2);
+$color-black: black;
+$color-gray: #666;
+$color-brandeis-blue: #0d72ea;
 $color-box-shadow: -10px 5px 20px rgba(0, 0, 0, 0.3);
 $color-box-shadow-hover: -10px 10px 20px rgba(0, 0, 0, 0.4);
-$background-color: rgba(0, 0, 0, 0.2);
-$color-blue: #0f5fc0;
-$color-grey: #666;
-$color-white: #fff;
-
 $justify-content-sb: space-between;
+$justify-content-sa: space-around;
+$justify-content-fe: flex-end;
+$justify-content-fs: flex-start;
 
 @mixin flex-justify_content($jc) {
   display: flex;
   justify-content: $jc;
 }
 
-#shows {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+html {
+  box-sizing: border-box;
 }
 
-.show {
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+}
+
+ul,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#users {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.user {
   width: 300px;
   height: 400px;
   box-shadow: $color-box-shadow;
   border-radius: 15px;
   overflow: hidden;
-  background: $color-white;
+  background: $color-primary-white;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  @include flex-justify_content($justify-content-sb);
+  justify-content: space-between;
   transition: box-shadow 0.2s ease-in;
   cursor: pointer;
   margin-top: 20px;
-
-  &:hover {
-    box-shadow: $color-box-shadow-hover;
-  }
 }
 
-.show .show-cover {
+.user:hover {
+  box-shadow: $color-box-shadow-hover;
+}
+
+.user .user-cover {
   height: 150px;
   width: 100%;
   position: relative;
-  background-image: url(https://i.ytimg.com/vi/Dtvw-MVGD0g/maxresdefault.jpg);
+  background-image: url(https://images.pexels.com/photos/5969/wood-nature-forest-bridge.jpg?w=1260&h=750&dpr=2&auto=compress&cs=tinysrgb);
   background-position: center;
   background-size: cover;
 }
 
-.show .show-cover .show-avatar {
+.user .user-cover .user-avatar {
   position: absolute;
   width: 100px;
   height: 100px;
@@ -55,30 +101,30 @@ $justify-content-sb: space-between;
   right: 0;
   margin: auto;
   bottom: -35px;
-  border: 2px solid $color-white;
-  background-color: $background-color;
+  border: 2px solid $color-primary-white;
+  background-color: $color-bg;
 }
 
-.show .show-info {
+.user .user-info {
   text-align: center;
   margin-top: 35px;
   margin-bottom: 25px;
   width: 80%;
 }
 
-.show .show-info .show-name {
+.user .user-info .user-name {
   margin-bottom: 10px;
   font-size: 24px;
   font-weight: 600;
 }
 
-.show .show-info .show-email {
+.user .user-info .user-email {
   font-size: 14px;
-  color: $color-blue;
+  color: $color-brandeis-blue;
   font-weight: 500;
 }
-.show .show-info .show-text {
+.user .user-info .user-text {
   margin-top: 5px;
   font-size: 15px;
-  color: $color-grey;
+  color: $color-gray;
 }

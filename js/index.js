@@ -1,58 +1,57 @@
-const url = "https://api.tvmaze.com/search/shows/?q=";
+const url = "https://random-data-api.com/api/v2/users?size=10";
 
-const createshowMarkup = (show, container) => {
-  const showDiv = document.createElement("div");
-  const showPhoto = document.createElement("img");
-  const showInfoDiv = document.createElement("div");
-  const showCover = document.createElement("div");
-  const showName = document.createElement("h2");
-  const showGenres = document.createElement("p");
+const createUserMarkup = (user, container) => {
+  const userDiv = document.createElement("div");
+  const userPhoto = document.createElement("img");
+  const userInfoDiv = document.createElement("div");
+  const userCover = document.createElement("div");
+  const userName = document.createElement("h2");
+  const userEmail = document.createElement("p");
+  const userAddress = document.createElement("p");
+  const userSubscription = document.createElement("p");
 
-  showDiv.classList.add("show");
-  showPhoto.classList.add("show-avatar");
-  showInfoDiv.classList.add("show-info");
-  showCover.classList.add("show-cover");
-  showName.classList.add("show-name");
-  showGenres.classList.add("show-text");
+  userDiv.classList.add("user");
+  userPhoto.classList.add("user-avatar");
+  userInfoDiv.classList.add("user-info");
+  userCover.classList.add("user-cover");
+  userName.classList.add("user-name");
+  userEmail.classList.add("user-email");
+  userAddress.classList.add("user-text");
+  userSubscription.classList.add("user-subscription");
 
-  showDiv.appendChild(showPhoto);
-  showDiv.appendChild(showInfoDiv);
-  showDiv.appendChild(showCover);
-  showCover.appendChild(showPhoto);
-  showInfoDiv.appendChild(showName);
-  showInfoDiv.appendChild(showGenres);
+  userDiv.appendChild(userPhoto);
+  userDiv.appendChild(userInfoDiv);
+  userDiv.appendChild(userCover);
+  userCover.appendChild(userPhoto);
+  userInfoDiv.appendChild(userName);
+  userInfoDiv.appendChild(userEmail);
+  userInfoDiv.appendChild(userAddress);
+  userInfoDiv.appendChild(userSubscription);
 
-  showPhoto.src = show.image
-    ? show.image.original
-    : "https://upload.wikimedia.org/wikipedia/commons/1/14/No_Image_Available.jpg?20200913095930";
-  showPhoto.alt = `${show.name}`;
+  userPhoto.src = user.avatar;
+  userPhoto.alt = `${user.first_name} ${user.last_name}`;
 
-  showName.textContent = `${show.name}`;
-  showGenres.textContent = `${show.genres}`;
+  userName.textContent = `${user.first_name} ${user.last_name}`;
+  userEmail.textContent = user.email;
+  userAddress.textContent = `${user.address.city}, ${user.address.state} ${user.address.zip_code}`;
+  userSubscription.textContent = `Subscription: ${user.subscription.plan}`;
 
-  showDiv.appendChild(showInfoDiv);
-  container.appendChild(showDiv);
+  userDiv.appendChild(userInfoDiv);
+
+  container.appendChild(userDiv);
 };
 
-const form = document.querySelector("#searchField");
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const showInput = form.elements.q.value;
-
-  const results = await axios.get(`${url}${showInput}`);
-
-  const showsContainer = document.getElementById("shows");
-
-  clearPreviousSearchResults(showsContainer);
-
-  results.data.map((result) => {
-    createshowMarkup(result.show, showsContainer);
-  });
-});
-
-const clearPreviousSearchResults = (parent) => {
-  while (parent.hasChildNodes()) {
-    parent.firstChild.remove();
+const loadUsers = async () => {
+  try {
+    const res = await fetch(url);
+    const users = await res.json();
+    const usersContainer = document.getElementById("users");
+    users.map((user) => {
+      createUserMarkup(user, usersContainer);
+    });
+  } catch (e) {
+    console.error(e);
   }
 };
+
+loadUsers();
